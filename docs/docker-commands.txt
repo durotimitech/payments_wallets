@@ -1,0 +1,5 @@
+docker exec -it postgres-spring-boot bash - open up postgres in terminal
+psql -U timmy - enter as root (timmy)
+\l - list databases
+\c db_name - connect to database
+\d table_name - view a table
