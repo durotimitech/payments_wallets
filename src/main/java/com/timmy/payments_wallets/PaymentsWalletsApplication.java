@@ -13,7 +13,7 @@ public class PaymentsWalletsApplication {
         SpringApplication.run(PaymentsWalletsApplication.class, args);
     }
 
-    @GetMapping
+    @GetMapping("/ping")
     public String helloWorld() {
         return "Hello World!";
     }
