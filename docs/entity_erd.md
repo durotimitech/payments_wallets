@@ -1,5 +1,7 @@
 ```mermaid
 erDiagram
+    USERS ||--|| WALLETS : "has"
+    
     USERS {
         uuid id PK
         string email

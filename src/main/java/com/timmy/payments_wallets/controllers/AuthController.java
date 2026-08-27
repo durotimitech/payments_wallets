@@ -6,6 +6,7 @@ import com.timmy.payments_wallets.daos.SignupRequest;
 import com.timmy.payments_wallets.services.AuthenticationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,7 +21,7 @@ public class AuthController {
 
   @PostMapping("/signup")
   public ResponseEntity<AuthenticationResponse> signup(@Valid @RequestBody SignupRequest request) {
-    return ResponseEntity.ok(authenticationService.signup(request));
+    return ResponseEntity.status(HttpStatus.CREATED).body(authenticationService.signup(request));
   }
 
   @PostMapping("/login")
