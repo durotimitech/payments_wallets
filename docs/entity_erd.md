@@ -1,5 +1,14 @@
 ```mermaid
 erDiagram
+    USERS {
+        uuid id PK
+        string email
+        string password
+        string firstName
+        string lastName
+        string role
+    }
+    
     WALLETS {
         uuid id PK
         uuid user_id FK

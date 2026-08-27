@@ -9,12 +9,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class PaymentsWalletsApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(PaymentsWalletsApplication.class, args);
-    }
+  public static void main(String[] args) {
+    SpringApplication.run(PaymentsWalletsApplication.class, args);
+  }
 
-    @GetMapping("/ping")
-    public String helloWorld() {
-        return "Hello World!";
-    }
+  @GetMapping("/ping")
+  public String helloWorld() {
+    return "Hello World!";
+  }
 }
