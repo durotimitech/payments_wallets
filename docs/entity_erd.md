@@ -1,8 +1,8 @@
 ```mermaid
 erDiagram
-    USERS ||--|| WALLETS : "has"
+    USER ||--|| WALLET : "has"
     
-    USERS {
+    USER {
         uuid id PK
         string email
         string password
@@ -11,7 +11,7 @@ erDiagram
         string role
     }
     
-    WALLETS {
+    WALLET {
         uuid id PK
         uuid user_id FK
         numeric balance
