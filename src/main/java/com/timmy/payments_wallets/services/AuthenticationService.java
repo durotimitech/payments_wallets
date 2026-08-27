@@ -1,9 +1,9 @@
 package com.timmy.payments_wallets.services;
 
 import com.timmy.payments_wallets.config.JwtService;
-import com.timmy.payments_wallets.daos.AuthenticationResponse;
-import com.timmy.payments_wallets.daos.LoginRequest;
-import com.timmy.payments_wallets.daos.SignupRequest;
+import com.timmy.payments_wallets.daos.auth.AuthenticationResponse;
+import com.timmy.payments_wallets.daos.auth.LoginRequest;
+import com.timmy.payments_wallets.daos.auth.SignupRequest;
 import com.timmy.payments_wallets.entities.User;
 import com.timmy.payments_wallets.entities.Wallet;
 import com.timmy.payments_wallets.enums.Role;
@@ -16,8 +16,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Date;
-
 @Service
 @RequiredArgsConstructor
 public class AuthenticationService {
@@ -28,7 +26,7 @@ public class AuthenticationService {
   private final AuthenticationManager authenticationManager;
 
   public AuthenticationResponse signup(SignupRequest request) {
-//    Build User
+   // Save User to db
     var user =
         User.builder()
             .firstName(request.getFirstName())
@@ -38,15 +36,16 @@ public class AuthenticationService {
             .role(Role.USER)
             .build();
 
-//    Save user to db
     User createdUser = userRepository.save(user);
 
+    // Create wallet for user
     Wallet wallet = Wallet.builder()
             .user(createdUser)
             .build();
 
     walletRepository.save(wallet);
 
+    // Generate token
     var token = jwtService.generateToken(user);
 
     return AuthenticationResponse.builder().token(token).build();

@@ -1,4 +1,4 @@
-package com.timmy.payments_wallets.daos;
+package com.timmy.payments_wallets.daos.auth;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

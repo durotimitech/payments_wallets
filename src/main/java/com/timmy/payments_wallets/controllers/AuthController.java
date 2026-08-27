@@ -1,8 +1,8 @@
 package com.timmy.payments_wallets.controllers;
 
-import com.timmy.payments_wallets.daos.AuthenticationResponse;
-import com.timmy.payments_wallets.daos.LoginRequest;
-import com.timmy.payments_wallets.daos.SignupRequest;
+import com.timmy.payments_wallets.daos.auth.AuthenticationResponse;
+import com.timmy.payments_wallets.daos.auth.LoginRequest;
+import com.timmy.payments_wallets.daos.auth.SignupRequest;
 import com.timmy.payments_wallets.services.AuthenticationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

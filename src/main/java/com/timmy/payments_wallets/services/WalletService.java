@@ -1,31 +1,25 @@
 package com.timmy.payments_wallets.services;
 
+import com.timmy.payments_wallets.daos.wallet.WalletResponse;
 import com.timmy.payments_wallets.entities.Wallet;
 import com.timmy.payments_wallets.repositories.WalletRepository;
-import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
+@AllArgsConstructor
 public class WalletService {
   private WalletRepository walletRepository;
 
-  @Autowired
-  public void setWalletRepository(WalletRepository walletRepository) {
-    this.walletRepository = walletRepository;
-  }
+  public WalletResponse getWalletByUserId(String userId) {
+    Wallet wallet =  walletRepository
+        .findByUser_Id(userId)
+        .orElseThrow(() -> new IllegalStateException("wallet not found"));
 
-  public List<Wallet> getAllWallets() {
-    return walletRepository.findAll();
-  }
-
-  public Wallet getWalletById(String walletId) {
-    return walletRepository
-        .findById(walletId)
-        .orElseThrow(() -> new IllegalStateException("Id not found"));
-  }
-
-  public void createWallet(Wallet wallet) {
-    walletRepository.save(wallet);
+    return WalletResponse
+            .builder()
+            .balance(wallet.getBalance().toString())
+            .build();
   }
 }
