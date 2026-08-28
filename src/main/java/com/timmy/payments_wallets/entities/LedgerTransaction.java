@@ -1,5 +1,6 @@
 package com.timmy.payments_wallets.entities;
 
+import com.timmy.payments_wallets.enums.LedgerTransactionType;
 import jakarta.persistence.*;
 import java.util.Collection;
 import java.util.Date;
@@ -21,11 +22,13 @@ public class LedgerTransaction {
   @OneToMany(mappedBy = "transaction", cascade = CascadeType.ALL)
   private Collection<LedgerEntry> entries;
 
+  @Enumerated(EnumType.STRING)
+  private LedgerTransactionType transaction_type;
+
   @Builder.Default private Date createdAt = new Date();
 
   @Builder.Default private Date updatedAt = new Date();
 
   private String description;
   private String transactionId;
-  private String transaction_type;
 }
