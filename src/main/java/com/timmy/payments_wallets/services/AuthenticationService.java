@@ -7,8 +7,10 @@ import com.timmy.payments_wallets.daos.auth.SignupRequest;
 import com.timmy.payments_wallets.entities.User;
 import com.timmy.payments_wallets.entities.Wallet;
 import com.timmy.payments_wallets.enums.UserRole;
+import com.timmy.payments_wallets.exceptions.EmailAlreadyInUseException;
 import com.timmy.payments_wallets.repositories.UserRepository;
 import com.timmy.payments_wallets.repositories.WalletRepository;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -26,6 +28,13 @@ public class AuthenticationService {
   private final AuthenticationManager authenticationManager;
 
   public AuthenticationResponse signup(SignupRequest request) {
+    // Check if user exists
+    Optional<User> userExists = userRepository.findByEmail(request.getEmail());
+
+    if (userExists.isPresent()) {
+      throw new EmailAlreadyInUseException("email is already in use: " + request.getEmail());
+    }
+
     // Save User to db
     var user =
         User.builder()

@@ -34,6 +34,5 @@ public class LedgerAccount {
 
   @Builder.Default private Date updatedAt = new Date();
 
-  @Unique
-  private String name;
+  @Unique private String name;
 }

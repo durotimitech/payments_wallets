@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.checkerframework.common.aliasing.qual.Unique;
 import org.hibernate.validator.constraints.Length;
 
 @Data
@@ -14,7 +13,6 @@ import org.hibernate.validator.constraints.Length;
 @AllArgsConstructor
 public class SignupRequest {
 
-  @Unique
   @NotBlank(message = "email is required")
   private String email;
 

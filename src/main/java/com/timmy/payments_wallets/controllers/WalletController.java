@@ -1,6 +1,7 @@
 package com.timmy.payments_wallets.controllers;
 
 import com.timmy.payments_wallets.daos.wallet.FundWalletRequest;
+import com.timmy.payments_wallets.daos.wallet.TransferFundsRequest;
 import com.timmy.payments_wallets.daos.wallet.WalletResponse;
 import com.timmy.payments_wallets.entities.User;
 import com.timmy.payments_wallets.services.WalletService;
@@ -25,5 +26,12 @@ public class WalletController {
   public ResponseEntity<WalletResponse> fundWallet(
       @AuthenticationPrincipal User user, @Valid @RequestBody FundWalletRequest request) {
     return ResponseEntity.ok(walletService.fundWallet(user.getId(), request.getAmount()));
+  }
+
+  @PostMapping("/transfer")
+  public ResponseEntity<WalletResponse> transferFundsToAnotherUser(
+      @AuthenticationPrincipal User user, @Valid @RequestBody TransferFundsRequest request) {
+    return ResponseEntity.ok(
+        walletService.transferFunds(user.getId(), request.getUserId(), request.getAmount()));
   }
 }
