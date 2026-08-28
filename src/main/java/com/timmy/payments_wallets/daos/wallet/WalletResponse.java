@@ -6,5 +6,5 @@ import lombok.Data;
 @Data
 @Builder
 public class WalletResponse {
-    private String balance;
+  private String balance;
 }

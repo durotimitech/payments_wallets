@@ -1,13 +1,13 @@
 package com.timmy.payments_wallets.entities;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.util.Date;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
-import java.util.Date;
 @Data
 @Builder
 @NoArgsConstructor
@@ -19,15 +19,12 @@ public class Wallet {
   private String id;
 
   @OneToOne(fetch = FetchType.LAZY, optional = false)
-  @JoinColumn(name="user_id", nullable=false, unique=true)
+  @JoinColumn(name = "user_id", nullable = false, unique = true)
   private User user;
 
-  @Builder.Default
-  private BigDecimal balance = BigDecimal.ZERO;
+  @Builder.Default private BigDecimal balance = BigDecimal.ZERO;
 
-  @Builder.Default
-  private Date createdAt = new Date();
+  @Builder.Default private Date createdAt = new Date();
 
-  @Builder.Default
-  private Date updatedAt  = new Date();
+  @Builder.Default private Date updatedAt = new Date();
 }

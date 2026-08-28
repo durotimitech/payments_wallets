@@ -19,6 +19,6 @@ public class LoginRequest {
   private String email;
 
   @NotBlank(message = "password is required")
-  @Length(min=6, message = "password must be at least 6 characters")
+  @Length(min = 6, message = "password must be at least 6 characters")
   private String password;
 }

@@ -2,16 +2,14 @@ package com.timmy.payments_wallets.entities;
 
 import com.timmy.payments_wallets.enums.Role;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import java.util.Collection;
 import java.util.List;
-
-import jakarta.validation.constraints.Email;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.checkerframework.common.aliasing.qual.Unique;
-import org.hibernate.validator.constraints.Length;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

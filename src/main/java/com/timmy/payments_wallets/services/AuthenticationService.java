@@ -26,7 +26,7 @@ public class AuthenticationService {
   private final AuthenticationManager authenticationManager;
 
   public AuthenticationResponse signup(SignupRequest request) {
-   // Save User to db
+    // Save User to db
     var user =
         User.builder()
             .firstName(request.getFirstName())
@@ -39,9 +39,7 @@ public class AuthenticationService {
     User createdUser = userRepository.save(user);
 
     // Create wallet for user
-    Wallet wallet = Wallet.builder()
-            .user(createdUser)
-            .build();
+    Wallet wallet = Wallet.builder().user(createdUser).build();
 
     walletRepository.save(wallet);
 
