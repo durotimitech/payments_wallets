@@ -1,6 +1,6 @@
 package com.timmy.payments_wallets.entities;
 
-import com.timmy.payments_wallets.enums.Role;
+import com.timmy.payments_wallets.enums.UserRole;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import java.util.Collection;
@@ -34,7 +34,7 @@ public class User implements UserDetails {
   private String lastName;
 
   @Enumerated(EnumType.STRING)
-  private Role role;
+  private UserRole role;
 
   @OneToOne(mappedBy = "user")
   private Wallet wallet;

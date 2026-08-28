@@ -6,7 +6,7 @@ import com.timmy.payments_wallets.daos.auth.LoginRequest;
 import com.timmy.payments_wallets.daos.auth.SignupRequest;
 import com.timmy.payments_wallets.entities.User;
 import com.timmy.payments_wallets.entities.Wallet;
-import com.timmy.payments_wallets.enums.Role;
+import com.timmy.payments_wallets.enums.UserRole;
 import com.timmy.payments_wallets.repositories.UserRepository;
 import com.timmy.payments_wallets.repositories.WalletRepository;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +33,7 @@ public class AuthenticationService {
             .lastName(request.getLastName())
             .email(request.getEmail())
             .password(passwordEncoder.encode(request.getPassword()))
-            .role(Role.USER)
+            .role(UserRole.USER)
             .build();
 
     User createdUser = userRepository.save(user);

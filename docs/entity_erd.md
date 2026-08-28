@@ -13,9 +13,9 @@ erDiagram
     
     WALLET {
         uuid id PK
-        uuid user_id FK
+        uuid userId FK
         numeric balance
-        date created_at
-        date updated_at
+        date createdAt
+        date updatedAt
     }
 ```

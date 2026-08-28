@@ -8,6 +8,8 @@ erDiagram
         string name
         string category
         string normality
+        date createdAt
+        date updatedAt
     }
 
     LEDGER_TRANSACTIONS {
@@ -23,5 +25,7 @@ erDiagram
         uuid account_id FK
         string direction
         numeric amount
+        date createdAt
+        date updatedAt
     }
 ```
