@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -e
+
+staged_java_files=$(git diff --cached --name-only --diff-filter=ACM -- '*.java')
+
+if [ -z "$staged_java_files" ]; then
+  exit 0
+fi
+
+files_csv=$(echo "$staged_java_files" | paste -sd, -)
+
+./mvnw -q spotless:apply -DspotlessFiles="$files_csv"
+
+echo "$staged_java_files" | xargs -r git add
