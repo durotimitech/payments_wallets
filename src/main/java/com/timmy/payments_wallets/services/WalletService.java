@@ -50,12 +50,16 @@ public class WalletService {
     var userWalletName = String.format("user_%s_wallet", userId);
     var platformCashName = "platform_cash";
     var paystackProcessingFeeName = "paystack_processing_fee";
+
     var transactionType = "wallet_funding";
+
     BigDecimal paystackFeeAmount = amount.multiply(new BigDecimal("0.015"));
     BigDecimal platformCashAmount = amount.subtract(paystackFeeAmount);
+
     Optional<LedgerAccount> platformAccount;
     Optional<LedgerAccount> userAccount;
     Optional<LedgerAccount> paystackFeeAccount;
+
     String transactionId = new Date().toString();
     String transactionDescription =
         String.format("User with id %s, funded their wallet with amount: %s", userId, amount);
@@ -179,6 +183,113 @@ public class WalletService {
     walletRepository.save(ownerWallet);
     walletRepository.save(transferToWallet);
 
+
+    // Ledger reconciliation
+    // ACCOUNTS
+    var userWalletName = String.format("user_%s_wallet", ownerUserId);
+    var transferToUserWalletName = String.format("user_%s_wallet", ownerUserId);
+
+    var transactionType = "fund_transfer";
+
+    Optional<LedgerAccount> userAccount;
+    Optional<LedgerAccount> transferToUserAccount;
+
+    String transactionId = new Date().toString();
+    String transactionDescription =
+            String.format("User with id %s, transferred amount: %s to user with id %s", ownerUserId, amount,  transferToUserId);
+
+    userAccount = ledgerAccountRepo.findByName(userWalletName);
+    transferToUserAccount = ledgerAccountRepo.findByName(transferToUserWalletName);
+
+    if (userAccount.isEmpty()) {
+      LedgerAccount ledgerAccount =
+              LedgerAccount.builder()
+                      .name(userWalletName)
+                      .category(LedgerAccountCategory.LIABILITY)
+                      .normality(LedgerAccountNormality.CREDIT)
+                      .build();
+
+      ledgerAccountRepo.save(ledgerAccount);
+
+      userAccount = Optional.of(ledgerAccount);
+    }
+
+    if (transferToUserAccount.isEmpty()) {
+      LedgerAccount ledgerAccount =
+              LedgerAccount.builder()
+                      .name(userWalletName)
+                      .category(LedgerAccountCategory.LIABILITY)
+                      .normality(LedgerAccountNormality.CREDIT)
+                      .build();
+
+      ledgerAccountRepo.save(ledgerAccount);
+
+      transferToUserAccount = Optional.of(ledgerAccount);
+    }
+
+    // TRANSACTIONS
+    LedgerTransaction ledgerTransaction =
+            LedgerTransaction.builder()
+                    .description(transactionDescription)
+                    .transactionId(transactionId)
+                    .transaction_type(transactionType)
+                    .build();
+    ledgerTransactionRepo.save(ledgerTransaction);
+
+    //    ENTRIES
+    LedgerEntry ledgerEntryForUser =
+            LedgerEntry.builder()
+                    .transaction(ledgerTransaction)
+                    .account(userAccount.orElse(null))
+                    .direction(LedgerAccountNormality.DEBIT)
+                    .amount(amount)
+                    .build();
+
+    LedgerEntry ledgerEntryForTransferToUser =
+            LedgerEntry.builder()
+                    .transaction(ledgerTransaction)
+                    .account(transferToUserAccount.orElse(null))
+                    .direction(LedgerAccountNormality.CREDIT)
+                    .amount(amount)
+                    .build();
+
+    ledgerEntryRepo.save(ledgerEntryForUser);
+    ledgerEntryRepo.save(ledgerEntryForTransferToUser);
+
     return WalletResponse.builder().balance(newBalance.toString()).build();
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
