@@ -41,8 +41,7 @@ public class SecurityConfiguration {
                     .requestMatchers("/ping", "/api/auth/**", "/error")
                     .permitAll()
                     .anyRequest()
-                    .authenticated())
-        .httpBasic(Customizer.withDefaults());
+                    .authenticated());
     return http.build();
   }
 

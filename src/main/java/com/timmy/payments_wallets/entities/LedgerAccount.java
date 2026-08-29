@@ -3,13 +3,15 @@ package com.timmy.payments_wallets.entities;
 import com.timmy.payments_wallets.enums.LedgerAccountCategory;
 import com.timmy.payments_wallets.enums.LedgerAccountNormality;
 import jakarta.persistence.*;
+
+import java.time.Instant;
 import java.util.Collection;
-import java.util.Date;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.checkerframework.common.aliasing.qual.Unique;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @Data
 @Builder
@@ -30,9 +32,10 @@ public class LedgerAccount {
   @Enumerated(EnumType.STRING)
   private LedgerAccountNormality normality;
 
-  @Builder.Default private Date createdAt = new Date();
+  @CreationTimestamp private Instant createdAt;
 
-  @Builder.Default private Date updatedAt = new Date();
+  @UpdateTimestamp private Instant updatedAt;
 
-  @Unique private String name;
+  @Column(nullable = false, unique = true)
+  private String name;
 }

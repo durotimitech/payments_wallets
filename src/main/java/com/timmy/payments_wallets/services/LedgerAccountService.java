@@ -5,21 +5,14 @@ import com.timmy.payments_wallets.enums.LedgerAccountCategory;
 import com.timmy.payments_wallets.enums.LedgerAccountNormality;
 import com.timmy.payments_wallets.enums.LedgerAccountType;
 import com.timmy.payments_wallets.repositories.LedgerAccountRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class LedgerAccountService {
 
-  private LedgerAccountRepository ledgerAccountRepo;
-
-  public String getAccountName(LedgerAccountType ledgerAccountType, String userId) {
-    switch (ledgerAccountType) {
-      case USER_WALLET:
-        return String.format("user_%s_wallet", userId);
-      default:
-        return null;
-    }
-  }
+  private final LedgerAccountRepository ledgerAccountRepo;
 
   public LedgerAccount getPlatformCashAccount() {
 

@@ -1,28 +1,14 @@
 package com.timmy.payments_wallets.daos.auth;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.hibernate.validator.constraints.Length;
+import jakarta.validation.constraints.Size;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-public class SignupRequest {
-
-  @NotBlank(message = "email is required")
-  private String email;
-
-  @NotBlank(message = "password is required")
-  @Length(min = 6, message = "Password length must be greater than 6")
-  private String password;
-
-  @NotBlank(message = "firstName is required")
-  private String firstName;
-
-  @NotBlank(message = "lastName is required")
-  private String lastName;
-}
+public record SignupRequest(
+    @NotBlank(message = "Email is required") @Email(message = "Email must be a valid email address")
+        String email,
+    @NotBlank(message = "Password is required")
+        @Size(min = 6, message = "Password must be at least 6 characters")
+        String password,
+    @NotBlank(message = "FirstName is required") String firstName,
+    @NotBlank(message = "LastName is required") String lastName) {}

@@ -29,19 +29,19 @@ public class AuthenticationService {
 
   public AuthenticationResponse signup(SignupRequest request) {
     // Check if user exists
-    Optional<User> userExists = userRepository.findByEmail(request.getEmail());
-
+    Optional<User> userExists = userRepository.findByEmail(request.email());
     if (userExists.isPresent()) {
-      throw new EmailAlreadyInUseException("email is already in use: " + request.getEmail());
+
+      throw new EmailAlreadyInUseException("email is already in use: " + request.email());
     }
 
     // Save User to db
     var user =
         User.builder()
-            .firstName(request.getFirstName())
-            .lastName(request.getLastName())
-            .email(request.getEmail())
-            .password(passwordEncoder.encode(request.getPassword()))
+            .firstName(request.firstName())
+            .lastName(request.lastName())
+            .email(request.email())
+            .password(passwordEncoder.encode(request.password()))
             .role(UserRole.USER)
             .build();
 
@@ -60,15 +60,15 @@ public class AuthenticationService {
 
   public AuthenticationResponse login(LoginRequest request) {
     authenticationManager.authenticate(
-        new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
+        new UsernamePasswordAuthenticationToken(request.email(), request.password()));
 
     User user =
         userRepository
-            .findByEmail(request.getEmail())
+            .findByEmail(request.email())
             .orElseThrow(
                 () ->
                     new UsernameNotFoundException(
-                        "User not found with email: " + request.getEmail()));
+                        "User not found with email: " + request.email()));
 
     var token = jwtService.generateToken(user);
 

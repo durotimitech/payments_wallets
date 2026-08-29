@@ -4,14 +4,14 @@ import com.timmy.payments_wallets.daos.wallet.WalletResponse;
 import com.timmy.payments_wallets.entities.Wallet;
 import com.timmy.payments_wallets.repositories.WalletRepository;
 import java.math.BigDecimal;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class WalletService {
-  private WalletRepository walletRepository;
-  private LedgerService ledgerService;
+  private final WalletRepository walletRepository;
+  private final LedgerService ledgerService;
 
   public WalletResponse getWalletByUserId(String userId) {
     Wallet wallet =
@@ -23,6 +23,10 @@ public class WalletService {
   }
 
   public WalletResponse fundWallet(String userId, BigDecimal amount) {
+    if (amount.compareTo(BigDecimal.ZERO) < 0) {
+      throw new IllegalArgumentException("Amount must be greater than zero");
+    }
+
     Wallet wallet =
         walletRepository
             .findByUserId(userId)
@@ -72,6 +76,27 @@ public class WalletService {
     walletRepository.save(transferToWallet);
 
     ledgerService.transferFundsLedger(ownerUserId, transferToUserId, amount);
+
+    return WalletResponse.builder().balance(newBalance.toString()).build();
+  }
+
+  public WalletResponse withdrawFunds(String userId, BigDecimal amount) {
+    Wallet wallet =
+        walletRepository
+            .findByUserId(userId)
+            .orElseThrow(() -> new IllegalStateException("wallet not found"));
+    var newBalance = wallet.getBalance().subtract(amount);
+
+    if (wallet.getBalance().compareTo(amount) < 0) {
+      throw new IllegalArgumentException("Amount cannot be greater than your balance");
+    }
+
+    if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+      throw new IllegalArgumentException("Amount must be positive");
+    }
+
+    wallet.setBalance(newBalance);
+    walletRepository.save(wallet);
 
     return WalletResponse.builder().balance(newBalance.toString()).build();
   }

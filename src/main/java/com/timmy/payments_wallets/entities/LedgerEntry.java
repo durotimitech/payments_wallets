@@ -3,11 +3,14 @@ package com.timmy.payments_wallets.entities;
 import com.timmy.payments_wallets.enums.LedgerAccountNormality;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Date;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @Data
 @Builder
@@ -30,9 +33,11 @@ public class LedgerEntry {
   @Enumerated(EnumType.STRING)
   private LedgerAccountNormality direction;
 
-  @Builder.Default private Date createdAt = new Date();
+  @Builder.Default @CreationTimestamp
+  private Instant createdAt;
 
-  @Builder.Default private Date updatedAt = new Date();
+  @Builder.Default @UpdateTimestamp
+  private Instant updatedAt;
 
   private BigDecimal amount;
 }

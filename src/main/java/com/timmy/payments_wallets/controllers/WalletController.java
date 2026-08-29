@@ -25,13 +25,19 @@ public class WalletController {
   @PostMapping("/fund")
   public ResponseEntity<WalletResponse> fundWallet(
       @AuthenticationPrincipal User user, @Valid @RequestBody FundWalletRequest request) {
-    return ResponseEntity.ok(walletService.fundWallet(user.getId(), request.getAmount()));
+    return ResponseEntity.ok(walletService.fundWallet(user.getId(), request.amount()));
   }
 
   @PostMapping("/transfer")
   public ResponseEntity<WalletResponse> transferFundsToAnotherUser(
       @AuthenticationPrincipal User user, @Valid @RequestBody TransferFundsRequest request) {
     return ResponseEntity.ok(
-        walletService.transferFunds(user.getId(), request.getUserId(), request.getAmount()));
+        walletService.transferFunds(user.getId(), request.userId(), request.amount()));
+  }
+
+  @PostMapping("/withdraw")
+  public ResponseEntity<WalletResponse> withdrawFunds(
+      @AuthenticationPrincipal User user, @Valid @RequestBody FundWalletRequest request) {
+    return ResponseEntity.ok(walletService.withdrawFunds(user.getId(), request.amount()));
   }
 }

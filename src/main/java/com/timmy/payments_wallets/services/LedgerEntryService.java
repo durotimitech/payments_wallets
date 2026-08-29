@@ -6,17 +6,15 @@ import com.timmy.payments_wallets.entities.LedgerTransaction;
 import com.timmy.payments_wallets.enums.LedgerAccountNormality;
 import com.timmy.payments_wallets.repositories.LedgerEntryRepository;
 import java.math.BigDecimal;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@NoArgsConstructor
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class LedgerEntryService {
 
-  private LedgerAccountService ledgerAccountService;
-  private LedgerEntryRepository ledgerEntryRepo;
+  private final LedgerAccountService ledgerAccountService;
+  private final LedgerEntryRepository ledgerEntryRepo;
 
   public void createFundWalletEntries(
       LedgerTransaction ledgerTransaction, BigDecimal amount, String userId) {

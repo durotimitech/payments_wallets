@@ -5,17 +5,15 @@ import com.timmy.payments_wallets.enums.LedgerTransactionType;
 import com.timmy.payments_wallets.repositories.LedgerTransactionRepository;
 import java.math.BigDecimal;
 import java.util.Date;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor
-@NoArgsConstructor
+@RequiredArgsConstructor
 public class LedgerService {
 
-  private LedgerTransactionRepository ledgerTransactionRepo;
-  private LedgerEntryService ledgerEntryService;
+  private final LedgerTransactionRepository ledgerTransactionRepo;
+  private final LedgerEntryService ledgerEntryService;
 
   public void fundWalletLedger(String userId, BigDecimal amount) {
     String transactionId = new Date().toString();

@@ -3,12 +3,16 @@ package com.timmy.payments_wallets.entities;
 import com.timmy.payments_wallets.enums.UserRole;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+
+import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -28,15 +32,23 @@ public class User implements UserDetails {
   @Email(message = "email must be a valid email address")
   private String email;
 
-  private String password;
-  private String firstName;
-  private String lastName;
 
   @Enumerated(EnumType.STRING)
   private UserRole role;
 
   @OneToOne(mappedBy = "user")
   private Wallet wallet;
+
+
+  @Builder.Default @CreationTimestamp
+  private Instant createdAt;
+
+  @Builder.Default @UpdateTimestamp
+  private Instant updatedAt;
+
+  private String password;
+  private String firstName;
+  private String lastName;
 
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
